@@ -1,0 +1,359 @@
+{% load static %}
+<!-- Topbar Start -->
+<header class="app-topbar" id="header">
+    <div class="page-container topbar-menu">
+        <div class="d-flex align-items-center gap-2">
+
+            <!-- Brand Logo -->
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-light">
+                    <span class="logo-lg"><img src="{% static 'images/logo.png' %}" alt="logo"></span>
+                    <span class="logo-sm"><img src="{% static 'images/logo-sm.png' %}" alt="small logo"></span>
+                </span>
+
+                <span class="logo-dark">
+                    <span class="logo-lg"><img src="{% static 'images/logo-dark.png' %}" alt="dark logo"></span>
+                    <span class="logo-sm"><img src="{% static 'images/logo-sm.png' %}" alt="small logo"></span>
+                </span>
+            </a>
+
+            <!-- Sidebar Menu Toggle Button -->
+            <button class="sidenav-toggle-button" id="menu-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+
+            <!-- Topbar Page Title -->
+            <div class="topbar-item d-none d-md-flex px-2">
+                <h4 class="mb-0 fs-16">{% block page_title %}Apartman Yönetim Sistemi{% endblock %}</h4>
+            </div>
+
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <!-- Search -->
+            <div class="topbar-item d-none d-lg-block">
+                <form class="app-search" id="top-search">
+                    <div class="app-search-box">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Ara..." id="top-search-input">
+                            <span class="ri-search-line search-icon font-16"></span>
+                            <button class="btn btn-primary" type="button">Ara</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Notification Dropdown -->
+            {% if user.is_authenticated %}
+            <div class="topbar-item">
+                <div class="dropdown noti-dropdown">
+                    <a class="dropdown-toggle arrow-none" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-haspopup="false" aria-expanded="false">
+                        <i class="ri-notification-3-line fs-22"></i>
+                        <span class="noti-icon-badge" id="notification-badge"></span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated dropdown-lg py-0">
+                        <div class="p-2 border-top-0 border-start-0 border-end-0 border-dashed border">
+                            <div class="row align-items-center">
+                                <div class="col">
+                                    <h6 class="m-0 fs-16 fw-semibold">Bildirimler</h6>
+                                </div>
+                                <div class="col-auto">
+                                    <a href="{% url 'mark_all_notifications_read' %}" class="text-dark text-decoration-underline">
+                                        <small>Tümünü Okundu İşaretle</small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-simplebar class="max-h-xs-300" id="notification-list">
+                            <!-- Notifications will be loaded via AJAX -->
+                            <div class="text-center p-3">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Yükleniyor...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- All notifications link -->
+                        <a href="{% url 'notification_list' %}"
+                            class="dropdown-item text-center text-primary notify-item border-top py-2">
+                            Tümünü Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Light/Dark Mode Button -->
+            <div class="topbar-item d-none d-sm-flex">
+                <div>
+                    <button class="btn btn-soft-secondary" id="light-dark-mode">
+                        <i class="ri-moon-line fs-22"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Dropdown -->
+            <div class="topbar-item nav-user">
+                <div class="dropdown">
+                    <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+                        aria-expanded="false">
+                        <div class="d-flex align-items-center">
+                            <div class="d-none d-md-flex flex-column text-end me-2">
+                                <span class="fs-14 text-dark">{{ user.get_full_name }}</span>
+                                <span class="fs-12 text-muted">{{ user.get_role_display }}</span>
+                            </div>
+                            <div class="flex-shrink-0">
+                                {% if user.profile_picture %}
+                                <img src="{{ user.profile_picture.url }}" alt="user-image"
+                                    class="rounded-circle avatar-xs">
+                                {% else %}
+                                <img src="{% static 'images/users/avatar-1.jpg' %}" alt="user-image"
+                                    class="rounded-circle avatar-xs">
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated">
+                        <!-- item-->
+                        <a href="{% url 'profile' %}" class="dropdown-item">
+                            <i class="ri-user-line fs-18 align-middle me-1"></i>
+                            <span>Profilim</span>
+                        </a>
+
+                        <!-- item-->
+                        <a href="{% url 'notification_preferences' %}" class="dropdown-item">
+                            <i class="ri-settings-4-line fs-18 align-middle me-1"></i>
+                            <span>Bildirim Ayarları</span>
+                        </a>
+
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item">
+                            <i class="ri-customer-service-2-line fs-18 align-middle me-1"></i>
+                            <span>Destek</span>
+                        </a>
+
+                        <!-- item-->
+                        <a href="javascript:void(0);" class="dropdown-item">
+                            <i class="ri-lock-password-line fs-18 align-middle me-1"></i>
+                            <span>Şifremi Değiştir</span>
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- item-->
+                        <a href="{% url 'logout' %}" class="dropdown-item">
+                            <i class="ri-logout-box-line fs-18 align-middle me-1"></i>
+                            <span>Çıkış Yap</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Login/Register buttons for non-authenticated users -->
+            <div class="topbar-item d-flex">
+                <a href="{% url 'login' %}" class="btn btn-sm btn-soft-primary me-2">Giriş Yap</a>
+                <a href="{% url 'register' %}" class="btn btn-sm btn-primary">Kayıt Ol</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<!-- end Topbar -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobil menü toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const sideNav = document.querySelector('.sidenav-menu');
+        const pageContent = document.querySelector('.page-content');
+
+        if (menuToggle && sideNav && pageContent) {
+            menuToggle.addEventListener('click', function() {
+                sideNav.classList.toggle('sidenav-open');
+                pageContent.classList.toggle('content-expanded');
+            });
+
+            // Mobil cihazlarda menü dışı tıklandığında menüyü kapat
+            document.addEventListener('click', function(e) {
+                const isClickInsideMenu = sideNav.contains(e.target);
+                const isClickOnToggle = menuToggle.contains(e.target);
+                
+                if (!isClickInsideMenu && !isClickOnToggle && window.innerWidth < 992 && sideNav.classList.contains('sidenav-open')) {
+                    sideNav.classList.remove('sidenav-open');
+                    pageContent.classList.remove('content-expanded');
+                }
+            });
+        }
+
+        // Bildirimleri yükle
+        loadNotifications();
+
+        // Her 30 saniyede bir bildirimleri güncelle
+        setInterval(loadNotifications, 30000);
+    });
+
+    function loadNotifications() {
+        fetch('/notifications/ajax/list/')
+            .then(response => response.json())
+            .then(data => {
+                updateNotificationBadge(data.unread_count);
+                updateNotificationList(data.notifications);
+            })
+            .catch(error => console.error('Bildirimler yüklenirken hata oluştu:', error));
+    }
+
+    function updateNotificationBadge(count) {
+        const badge = document.getElementById('notification-badge');
+        if (badge) {
+            if (count > 0) {
+                badge.textContent = count > 9 ? '9+' : count;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+    }
+
+    function updateNotificationList(notifications) {
+        const listContainer = document.getElementById('notification-list');
+        if (!listContainer) return;
+
+        if (notifications.length === 0) {
+            listContainer.innerHTML = `
+                <div class="text-center p-3">
+                    <p class="text-muted mb-0">Bildiriminiz bulunmuyor</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        notifications.forEach(notification => {
+            const timeAgo = timeSince(new Date(notification.created_at));
+            const isRead = notification.is_read ? '' : 'unread-notification';
+            const icon = getNotificationIcon(notification.notification_type);
+
+            html += `
+                <a href="${notification.link || '#'}" class="dropdown-item notify-item ${isRead}">
+                    <div class="notify-icon bg-${getNotificationColor(notification.notification_type)}">
+                        <i class="${icon}"></i>
+                    </div>
+                    <p class="notify-details">${notification.title}
+                        <small class="text-muted">${timeAgo} önce</small>
+                    </p>
+                </a>
+            `;
+        });
+
+        listContainer.innerHTML = html;
+    }
+
+    function getNotificationIcon(type) {
+        switch (type) {
+            case 'success': return 'ri-check-double-line';
+            case 'warning': return 'ri-alert-line';
+            case 'error': return 'ri-close-circle-line';
+            default: return 'ri-information-line';
+        }
+    }
+
+    function getNotificationColor(type) {
+        switch (type) {
+            case 'success': return 'success';
+            case 'warning': return 'warning';
+            case 'error': return 'danger';
+            default: return 'primary';
+        }
+    }
+
+    function timeSince(date) {
+        const seconds = Math.floor((new Date() - date) / 1000);
+        let interval = seconds / 31536000;
+      
+        if (interval > 1) {
+            return Math.floor(interval) + " yıl";
+        }
+        interval = seconds / 2592000;
+        if (interval > 1) {
+            return Math.floor(interval) + " ay";
+        }
+        interval = seconds / 86400;
+        if (interval > 1) {
+            return Math.floor(interval) + " gün";
+        }
+        interval = seconds / 3600;
+        if (interval > 1) {
+            return Math.floor(interval) + " saat";
+        }
+        interval = seconds / 60;
+        if (interval > 1) {
+            return Math.floor(interval) + " dakika";
+        }
+        return Math.floor(seconds) + " saniye";
+    }
+</script>
+
+<style>
+    /* Bildirim stil iyileştirmeleri */
+    .unread-notification {
+        background-color: rgba(var(--bs-primary-rgb), 0.08);
+    }
+
+    .noti-icon-badge {
+        position: absolute;
+        display: none;
+        right: 6px;
+        top: 3px;
+        z-index: 9;
+        height: 16px;
+        width: 16px;
+        line-height: 16px;
+        color: #fff;
+        text-align: center;
+        padding: 0;
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 50%;
+        background-color: #f46a6a;
+    }
+
+    /* Mobil uyarlamalar */
+    @media (max-width: 767.98px) {
+        .app-topbar {
+            padding: 0.5rem 0;
+        }
+    }
+
+    /* Topbar arama */
+    .app-search {
+        position: relative;
+    }
+
+    .app-search .form-control {
+        border: none;
+        height: 38px;
+        padding-left: 40px;
+        padding-right: 20px;
+        background-color: var(--bs-tertiary-bg);
+        box-shadow: none;
+        border-radius: 30px;
+    }
+
+    .app-search .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 10px;
+        z-index: 10;
+        color: var(--bs-gray-600);
+    }
+
+    .app-search .btn {
+        position: absolute;
+        right: 4px;
+        top: 4px;
+        padding: 0.28rem 0.75rem;
+        border-radius: 30px;
+    }
+</style>

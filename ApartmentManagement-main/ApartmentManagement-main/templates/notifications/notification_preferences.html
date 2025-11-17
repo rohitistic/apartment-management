@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bildirim Ayarları{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Bildirim Ayarları</h4>
+                <p class="card-title-desc">Bildirim tercihlerinizi yönetin</p>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Genel Bildirimler</h5>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="email_notifications"
+                                       name="email_notifications" {% if preferences.email_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="email_notifications">
+                                    E-posta Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="sms_notifications"
+                                       name="sms_notifications" {% if preferences.sms_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="sms_notifications">
+                                    SMS Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="push_notifications"
+                                       name="push_notifications" {% if preferences.push_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="push_notifications">
+                                    Anlık Bildirimler
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="weekend_notifications"
+                                       name="weekend_notifications" {% if preferences.weekend_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="weekend_notifications">
+                                    Hafta Sonu Bildirimleri
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Bildirim Türleri</h5>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="payment_notifications"
+                                       name="payment_notifications" {% if preferences.payment_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="payment_notifications">
+                                    Ödeme Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="announcement_notifications"
+                                       name="announcement_notifications" {% if preferences.announcement_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="announcement_notifications">
+                                    Duyuru Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="complaint_notifications"
+                                       name="complaint_notifications" {% if preferences.complaint_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="complaint_notifications">
+                                    Şikayet Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="package_notifications"
+                                       name="package_notifications" {% if preferences.package_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="package_notifications">
+                                    Paket Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="maintenance_notifications"
+                                       name="maintenance_notifications" {% if preferences.maintenance_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="maintenance_notifications">
+                                    Bakım Bildirimleri
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="security_notifications"
+                                       name="security_notifications" {% if preferences.security_notifications %}checked{% endif %}>
+                                <label class="form-check-label" for="security_notifications">
+                                    Güvenlik Bildirimleri
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Zamanlama</h5>
+
+                            <div class="mb-3">
+                                <label for="digest_frequency" class="form-label">Özet Sıklığı</label>
+                                <select class="form-select" id="digest_frequency" name="digest_frequency">
+                                    <option value="immediately" {% if preferences.digest_frequency == 'immediately' %}selected{% endif %}>Hemen</option>
+                                    <option value="hourly" {% if preferences.digest_frequency == 'hourly' %}selected{% endif %}>Saatlik</option>
+                                    <option value="daily" {% if preferences.digest_frequency == 'daily' %}selected{% endif %}>Günlük</option>
+                                    <option value="weekly" {% if preferences.digest_frequency == 'weekly' %}selected{% endif %}>Haftalık</option>
+                                    <option value="never" {% if preferences.digest_frequency == 'never' %}selected{% endif %}>Hiçbir Zaman</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="mb-3">
+                                        <label for="quiet_hours_start" class="form-label">Sessiz Saatler Başlangıç</label>
+                                        <input type="time" class="form-control" id="quiet_hours_start" name="quiet_hours_start"
+                                               value="{{ preferences.quiet_hours_start }}">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="mb-3">
+                                        <label for="quiet_hours_end" class="form-label">Sessiz Saatler Bitiş</label>
+                                        <input type="time" class="form-control" id="quiet_hours_end" name="quiet_hours_end"
+                                               value="{{ preferences.quiet_hours_end }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ri-save-line me-1"></i> Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any notification preferences specific JavaScript here
+    console.log('Notification preferences page loaded');
+});
+</script>
+{% endblock %}
