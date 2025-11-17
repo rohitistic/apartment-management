@@ -140,4 +140,4 @@ class UserDetailSerializer(UserSerializer):
     def get_apartments(self, obj):
         """Get apartments associated with user"""
         apartments = obj.get_apartments()
-        return [{'id': a.id, 'number': a.apartment_number, 'building': a.building.name} for a in apartments]
+        return [{'id': a.id, 'number': a.number, 'building': a.building.name} for a in apartments]

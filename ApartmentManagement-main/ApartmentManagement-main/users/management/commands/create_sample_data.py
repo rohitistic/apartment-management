@@ -177,7 +177,7 @@ class Command(BaseCommand):
                     
                     apartment = Apartment.objects.create(
                         building=building,
-                        apartment_number=apartment_number,
+                        number=apartment_number,
                         floor=floor,
                         resident=resident,
                         owner=resident,  # Assume resident is also owner

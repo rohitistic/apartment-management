@@ -48,7 +48,7 @@ class DuesListView(AdminRequiredMixin, ListView):
             
         if search:
             queryset = queryset.filter(
-                Q(apartment__apartment_number__icontains=search) |
+                Q(apartment__number__icontains=search) |
                 Q(apartment__resident__first_name__icontains=search) |
                 Q(apartment__resident__last_name__icontains=search)
             )
@@ -62,7 +62,7 @@ class DuesListView(AdminRequiredMixin, ListView):
             except ValueError:
                 pass
                 
-        return queryset.order_by('-dues__year', '-dues__month', 'apartment__apartment_number')
+        return queryset.order_by('-dues__year', '-dues__month', 'apartment__number')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

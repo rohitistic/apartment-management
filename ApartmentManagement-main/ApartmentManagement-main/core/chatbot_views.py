@@ -170,7 +170,7 @@ class ApartmentChatbot:
             for due in unpaid_dues:
                 total_debt += due.amount - due.paid_amount
                 payment_info.append({
-                    'apartment': apartment.apartment_number,
+                    'apartment': apartment.number,
                     'month': f"{due.dues.month}/{due.dues.year}",
                     'amount': due.amount - due.paid_amount,
                     'due_date': due.due_date.strftime('%d.%m.%Y'),
@@ -385,7 +385,7 @@ Size şu konularda yardımcı olabilirim:
         
         # Add current user's apartment info
         user_apartment = apartments.first()
-        info_text += f"\n🏠 **Sizin Daireniz:** {user_apartment.apartment_number}\n"
+        info_text += f"\n🏠 **Sizin Daireniz:** {user_apartment.number}\n"
         info_text += f"📊 Kat: {user_apartment.floor}\n"
         info_text += f"🛏️ Oda Sayısı: {user_apartment.room_count}\n"
         info_text += f"📐 Alan: {user_apartment.area}m²\n"
